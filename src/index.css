@@ -1,0 +1,378 @@
+@import "tailwindcss";
+
+@layer utilities {
+  /* Orb dot pulsing glow */
+  .orb-dot {
+    width: 14px;
+    height: 14px;
+    background-color: #ffffff;
+    border-radius: 9999px;
+    box-shadow: 0 0 16px 4px rgba(255, 255, 255, 0.7), 0 0 32px 8px rgba(255, 255, 255, 0.4);
+    animation: orbPulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes orbPulse {
+    0%, 100% {
+      transform: scale(0.9);
+      opacity: 0.85;
+      box-shadow: 0 0 14px 3px rgba(255, 255, 255, 0.6), 0 0 28px 6px rgba(255, 255, 255, 0.3);
+    }
+    50% {
+      transform: scale(1.15);
+      opacity: 1;
+      box-shadow: 0 0 22px 6px rgba(255, 255, 255, 0.9), 0 0 40px 12px rgba(255, 255, 255, 0.5);
+    }
+  }
+
+  /* Camera Lens Zoom & Focus Shift Keyframes */
+  .lens-zoom-active {
+    animation: cameraLensZoom 750ms cubic-bezier(0.19, 1, 0.22, 1) forwards;
+  }
+
+  @keyframes cameraLensZoom {
+    0% {
+      transform: scale(1.05);
+      filter: blur(4px) brightness(1);
+    }
+    35% {
+      transform: scale(1.18);
+      filter: blur(14px) brightness(1.25);
+    }
+    60% {
+      transform: scale(1.1);
+      filter: blur(8px) brightness(1.1);
+    }
+    100% {
+      transform: scale(1.05);
+      filter: blur(4px) brightness(1);
+    }
+  }
+
+  /* Optical Iris Mask Transition */
+  .lens-iris-mask {
+    animation: irisMaskShift 750ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes irisMaskShift {
+    0% {
+      clip-path: circle(100% at 50% 50%);
+      opacity: 0;
+    }
+    30% {
+      clip-path: circle(40% at 50% 50%);
+      opacity: 0.6;
+    }
+    70% {
+      clip-path: circle(75% at 50% 50%);
+      opacity: 0.3;
+    }
+    100% {
+      clip-path: circle(100% at 50% 50%);
+      opacity: 0;
+    }
+  }
+
+  /* Anamorphic Lens Flare Streak on Zoom */
+  .anamorphic-lens-flare {
+    animation: anamorphicFlare 700ms ease-out forwards;
+  }
+
+  @keyframes anamorphicFlare {
+    0% {
+      opacity: 0;
+      transform: scaleX(0.2) scaleY(1);
+    }
+    35% {
+      opacity: 0.85;
+      transform: scaleX(1.4) scaleY(2.2);
+    }
+    100% {
+      opacity: 0;
+      transform: scaleX(2.5) scaleY(0.2);
+    }
+  }
+
+  /* Portal Focus Rack Ring Compression */
+  .portal-focus-rack {
+    animation: focusRackRing 750ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  }
+
+  @keyframes focusRackRing {
+    0% {
+      transform: scale(1) rotate(0deg);
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.3);
+    }
+    40% {
+      transform: scale(0.92) rotate(45deg);
+      box-shadow: 0 0 50px rgba(34, 211, 238, 0.9), inset 0 0 30px rgba(255, 255, 255, 0.6);
+    }
+    75% {
+      transform: scale(1.05) rotate(-15deg);
+      box-shadow: 0 0 35px rgba(34, 211, 238, 0.6);
+    }
+    100% {
+      transform: scale(1) rotate(0deg);
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.3);
+    }
+  }
+
+  /* Futuristic Rotating Gyro Rings */
+  .animate-spin-slow {
+    animation: spinClockwise 25s linear infinite;
+  }
+
+  .animate-spin-reverse-slow {
+    animation: spinCounterClockwise 35s linear infinite;
+  }
+
+  .animate-radar-sweep {
+    animation: radarSweep 6s linear infinite;
+  }
+
+  .animate-holo-pulse {
+    animation: holoPulse 4s ease-in-out infinite;
+  }
+
+  @keyframes spinClockwise {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes spinCounterClockwise {
+    from {
+      transform: rotate(360deg);
+    }
+    to {
+      transform: rotate(0deg);
+    }
+  }
+
+  @keyframes radarSweep {
+    0% {
+      transform: rotate(0deg);
+      opacity: 0.2;
+    }
+    50% {
+      opacity: 0.6;
+    }
+    100% {
+      transform: rotate(360deg);
+      opacity: 0.2;
+    }
+  }
+
+  @keyframes holoPulse {
+    0%, 100% {
+      opacity: 0.7;
+      filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.4));
+    }
+    50% {
+      opacity: 1;
+      filter: drop-shadow(0 0 35px rgba(255, 255, 255, 0.8));
+    }
+  }
+
+  /* Scanline texture */
+  .scanline-overlay {
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.15),
+      rgba(0, 0, 0, 0.15) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+  }
+
+  /* Center Square Subtle Floating Levitation */
+  .animate-subtle-float {
+    animation: subtleFloat 5s ease-in-out infinite;
+  }
+
+  @keyframes subtleFloat {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-7px);
+    }
+  }
+
+  /* Center Image Slow Breathing Light Animation (No cropping scale) */
+  .animate-slow-breathe {
+    animation: slowBreathe 6s ease-in-out infinite alternate;
+  }
+
+  @keyframes slowBreathe {
+    0% {
+      filter: brightness(0.96) contrast(1.02);
+    }
+    100% {
+      filter: brightness(1.06) contrast(1.06);
+    }
+  }
+
+  /* Holographic Reticle Border Pulse */
+  .animate-shimmer-border {
+    animation: shimmerBorder 3.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes shimmerBorder {
+    0% {
+      box-shadow: 0 0 15px rgba(239, 68, 68, 0.35), inset 0 0 10px rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.6);
+    }
+    100% {
+      box-shadow: 0 0 25px rgba(34, 211, 238, 0.5), inset 0 0 15px rgba(34, 211, 238, 0.25);
+      border-color: rgba(34, 211, 238, 0.8);
+    }
+  }
+
+  /* 35mm Anamorphic Film Light Leaks */
+  @keyframes lightLeakTopRight {
+    0%, 100% {
+      opacity: 0.08;
+      transform: scale(1) translate(0%, 0%) rotate(0deg);
+    }
+    30% {
+      opacity: 0.28;
+      transform: scale(1.15) translate(-4%, 3%) rotate(2deg);
+    }
+    60% {
+      opacity: 0.12;
+      transform: scale(1.05) translate(-2%, 1%) rotate(-1deg);
+    }
+    80% {
+      opacity: 0.32;
+      transform: scale(1.22) translate(-6%, 5%) rotate(3deg);
+    }
+  }
+
+  @keyframes lightLeakBottomLeft {
+    0%, 100% {
+      opacity: 0.05;
+      transform: scale(1) translate(0%, 0%);
+    }
+    45% {
+      opacity: 0.24;
+      transform: scale(1.2) translate(5%, -4%);
+    }
+    75% {
+      opacity: 0.10;
+      transform: scale(1.08) translate(2%, -2%);
+    }
+  }
+
+  @keyframes lightLeakTopLeft {
+    0%, 100% {
+      opacity: 0.04;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.22;
+      transform: scale(1.18) translate(3%, 3%);
+    }
+  }
+
+  .animate-light-leak-tr {
+    animation: lightLeakTopRight 14s ease-in-out infinite;
+  }
+
+  .animate-light-leak-bl {
+    animation: lightLeakBottomLeft 18s ease-in-out infinite 3s;
+  }
+
+  .animate-light-leak-tl {
+    animation: lightLeakTopLeft 12s ease-in-out infinite 6s;
+  }
+
+  /* Physical 35mm Projector Gate Shutter / Camera Shake */
+  @keyframes projectorGateShutter {
+    0% {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    15% {
+      transform: translate3d(-3.5px, 2px, 0) rotate(-0.35deg);
+    }
+    30% {
+      transform: translate3d(3px, -2.5px, 0) rotate(0.4deg);
+    }
+    45% {
+      transform: translate3d(-2px, 1.8px, 0) rotate(-0.25deg);
+    }
+    60% {
+      transform: translate3d(1.5px, -1.2px, 0) rotate(0.18deg);
+    }
+    75% {
+      transform: translate3d(-0.8px, 0.6px, 0) rotate(-0.08deg);
+    }
+    100% {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+  }
+
+  .animate-projector-shake {
+    animation: projectorGateShutter 460ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  }
+
+  .font-cinema {
+    font-family: 'Cinzel', 'Georgia', serif;
+  }
+
+  .font-pdf-serif {
+    font-family: 'Georgia', 'Vollkorn', 'Cinzel', serif;
+  }
+
+  .font-pdf-sans {
+    font-family: 'Calibri', 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  .font-editorial {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .font-sans-clean {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  /* Floating Marquee Rows for Brands */
+  @keyframes marqueeLeft {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes marqueeRight {
+    0% {
+      transform: translateX(-50%);
+    }
+    100% {
+      transform: translateX(0%);
+    }
+  }
+
+  .animate-marquee-left {
+    display: flex;
+    width: max-content;
+    animation: marqueeLeft 35s linear infinite;
+    will-change: transform;
+  }
+
+  .animate-marquee-right {
+    display: flex;
+    width: max-content;
+    animation: marqueeRight 35s linear infinite;
+    will-change: transform;
+  }
+
+  .animate-marquee-left:hover,
+  .animate-marquee-right:hover {
+    animation-play-state: paused;
+  }
+}

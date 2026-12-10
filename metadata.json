@@ -1,0 +1,6 @@
+{
+  "name": "Cinematic Portfolio",
+  "description": "Cinematic interactive portfolio with dynamic stage video backgrounds, 3D project showcase, and immersive navigation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

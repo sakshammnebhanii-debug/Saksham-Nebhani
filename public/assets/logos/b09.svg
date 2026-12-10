@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" width="100%" height="100%">
+  <rect width="320" height="120" rx="16" fill="#000000"/>
+  <!-- Cinematic Film Frame & B09 Identity -->
+  <g transform="translate(24, 20)">
+    <rect x="0" y="0" width="80" height="80" rx="12" fill="#EAB308"/>
+    <text x="40" y="52" fill="#000000" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="900" text-anchor="middle" letter-spacing="-1">B09</text>
+    <circle cx="40" cy="68" r="3" fill="#000000"/>
+  </g>
+  <text x="120" y="52" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="900" letter-spacing="4">B09</text>
+  <text x="120" y="80" fill="#EAB308" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" letter-spacing="6">PRODUCTIONS</text>
+</svg>

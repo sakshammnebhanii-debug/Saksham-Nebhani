@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" width="100%" height="100%">
+  <rect width="320" height="120" rx="16" fill="#04121d"/>
+  <!-- Shark Fin Icon -->
+  <g transform="translate(24, 22)">
+    <path d="M 10 65 C 25 60, 40 40, 52 10 C 50 35, 65 55, 75 65 Z" fill="#06B6D4"/>
+    <circle cx="36" cy="48" r="3" fill="#FFFFFF"/>
+  </g>
+  <text x="115" y="52" fill="#FFFFFF" font-family="'Impact', 'Arial Black', sans-serif" font-size="26" letter-spacing="2">HUNGRY SHARKS</text>
+  <text x="116" y="78" fill="#22D3EE" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800" letter-spacing="6">MEDIA AGENCY</text>
+</svg>
